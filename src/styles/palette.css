@@ -1,0 +1,76 @@
+:root {
+  --paper: #faf6ef;
+  --surface: #fffdf9;
+  --pearl: #f1e7e5;
+  --wash: #eee3e2;
+  --wine: #3a1e31;
+  --wine-hover: #563049;
+  --wine-deep: #21101d;
+  --gold: #774b48;
+  --champagne: #e4c08a;
+  --champagne-hover: #f4d8aa;
+  --muted: #59504c;
+  --line: #ddd1c7;
+  --control-line: #8f786e;
+  --focus-ring: #885631;
+}
+
+.storefront[data-market='AE'], [data-city='dubai'] {
+  --paper: #fbf7ef;
+  --surface: #fffdf8;
+  --pearl: #f2e7d5;
+  --wash: #efdfc8;
+  --wine: #133b31;
+  --wine-hover: #205747;
+  --wine-deep: #0a2922;
+  --gold: #6d4c22;
+  --champagne: #e8be7b;
+  --champagne-hover: #f6d49c;
+  --muted: #514d43;
+  --line: #dbccb7;
+  --control-line: #8a7660;
+  --focus-ring: #845318;
+}
+
+.storefront[data-market='GB'], [data-city='london'] {
+  --paper: #f8f5f1;
+  --surface: #fffdfa;
+  --pearl: #eee7e3;
+  --wash: #e9dfdd;
+  --wine: #481e2b;
+  --wine-hover: #663145;
+  --wine-deep: #2f1420;
+  --gold: #783b4b;
+  --champagne: #dfd4c5;
+  --champagne-hover: #f3e9dc;
+  --muted: #574d50;
+  --line: #dad0ce;
+  --control-line: #887277;
+  --focus-ring: #83445d;
+}
+
+.storefront[data-market='US'], [data-city='new-york'] {
+  --paper: #f6f7f9;
+  --surface: #fffefe;
+  --pearl: #eaeff6;
+  --wash: #e2e9f3;
+  --wine: #1c2c49;
+  --wine-hover: #304567;
+  --wine-deep: #121d33;
+  --gold: #3e5677;
+  --champagne: #d8e2f1;
+  --champagne-hover: #eaf0fb;
+  --muted: #4d5464;
+  --line: #cfd8e5;
+  --control-line: #6e7d96;
+  --focus-ring: #405d88;
+}
+
+/* Light surfaces carry reading and shopping. Deep tones frame campaign art and the footer. */
+.storefront { display: flex; flex: 1; flex-direction: column; background: var(--paper); color: var(--ink); }
+.storefront :is(.header-over-hero, .hero, .site-footer, .bespoke-hero, .bespoke-banner, .city-feature) { --focus-ring: var(--champagne); }
+.storefront :is(.header-over-hero, .site-footer) a:focus-visible { outline-offset: 3px; }
+
+@media (forced-colors: active) {
+  .storefront .hero h1 em { background: none; color: CanvasText; }
+}

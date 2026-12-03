@@ -1,0 +1,82 @@
+.sakura-poster {
+  --poster-visible: var(--poster-progress, 1);
+  --poster-wash: #170e16;
+  --poster-letter-colour: #fff7ea;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--pearl);
+  border-radius: 9px;
+}
+.sakura-poster__scene, .sakura-poster__scrim { position: absolute; inset: 0; }
+.sakura-poster__scene {
+  transform: scale(calc(1 + (1 - var(--poster-visible)) * .045));
+  transform-origin: 50% 44%;
+}
+.sakura-poster__scrim {
+  pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--poster-wash) 84%, transparent), color-mix(in srgb, var(--poster-wash) 40%, transparent) 18%, transparent 46%);
+}
+.sakura-poster__title {
+  position: absolute;
+  inset: clamp(9px, 5cqw, 21px) 7% auto;
+  max-width: 86%;
+  color: var(--poster-letter-colour);
+  font-family: var(--font-sans);
+  font-size: min(calc(132cqw / var(--poster-letters)), 3.85rem);
+  font-weight: 620;
+  line-height: .92;
+  letter-spacing: -.075em;
+  text-align: center;
+  white-space: pre;
+  pointer-events: none;
+}
+.sakura-poster__letter {
+  --letter-progress: clamp(0, calc((var(--poster-visible) - var(--letter-delay)) * 2.15), 1);
+  display: inline-block;
+  opacity: var(--letter-progress);
+  transform: perspective(540px) translate3d(calc((1 - var(--letter-progress)) * var(--letter-x) * 15px), calc((1 - var(--letter-progress)) * 22px), 0)
+    rotateX(calc((1 - var(--letter-progress)) * -43deg));
+  transform-origin: center bottom;
+}
+.sakura-poster__sheet {
+  --sheet-progress: clamp(0, calc((var(--poster-visible) - .42) / .58), 1);
+  position: absolute;
+  inset: auto 0 0;
+  transform: translateY(calc((1 - var(--sheet-progress)) * 12px));
+}
+.sakura-poster--product {
+  --poster-wash: var(--paper);
+  --poster-letter-colour: var(--wine-deep);
+  width: 100%;
+  height: 100%;
+  border-radius: 8px 8px 0 0;
+}
+.sakura-poster--product .sakura-poster__title {
+  inset-inline: 8% auto;
+  max-width: 74%;
+  font-size: min(calc(106cqw / var(--poster-letters)), 3.15rem);
+  text-align: start;
+}
+.sakura-poster--feature { --poster-wash: var(--wine-deep); --poster-letter-colour: var(--champagne-hover); }
+.sakura-poster--feature .sakura-poster__scene { inset-block-end: 9%; }
+.sakura-poster--feature .sakura-poster__title {
+  font-size: min(calc(132cqw / var(--poster-letters)), 6.2rem);
+  font-weight: 560;
+}
+.sakura-poster--feature .sakura-poster__scrim {
+  background: linear-gradient(180deg, #1a1019bf, transparent 38%), linear-gradient(0deg, #190f18de, #190f1845 33%, transparent 54%);
+}
+.sakura-poster--feature .sakura-poster__sheet { inset-inline: 3.8%; inset-block-end: 4%; }
+:focus-visible > .sakura-poster, .depth-card:focus-within .sakura-poster { --poster-visible: 1; }
+
+@media (max-width: 720px) {
+  .sakura-poster--feature .sakura-poster__scene { position: relative; inset: auto; aspect-ratio: 3 / 2; }
+  .sakura-poster--feature .sakura-poster__sheet { position: relative; inset: auto; margin: -20px 10px 0; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .sakura-poster { --poster-visible: 1; }
+  .sakura-poster :is(.sakura-poster__scene, .sakura-poster__letter, .sakura-poster__sheet) { transform: none; }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf6ef" />
+    <meta name="description" content="Discover fine gold, diamonds, gemstones and bespoke jewellery at Hiranya Fine Jewels." />
+    <link rel="icon" type="image/svg+xml" href="/hiranya.svg" />
+    <script>
+      let homeMarket
+      try { homeMarket = JSON.parse(localStorage.getItem('aurele.preferences'))?.country } catch {}
+      if (location.pathname === '/' && !['AE', 'GB', 'US'].includes(homeMarket)) {
+        const campaign = document.createElement('link')
+        campaign.rel = 'preload'
+        campaign.as = 'image'
+        campaign.href = matchMedia('(max-width: 720px)').matches ? '/images/campaign-velvet-mobile.webp' : '/images/campaign-velvet.webp'
+        campaign.fetchPriority = 'high'
+        document.head.append(campaign)
+      }
+    </script>
+    <title>Hiranya Fine Jewels — Gold, Diamonds and Bespoke Jewellery</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

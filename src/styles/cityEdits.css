@@ -1,0 +1,88 @@
+.city-edits-home {
+  background: var(--wash);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(42px, 6vw, 96px);
+}
+.city-edits-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 32px;
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.city-edits-intro h2 { font-size: clamp(3.15rem, 6vw, 6.2rem); letter-spacing: -.045em; }
+.city-edits-intro > p { max-width: 30ch; color: var(--muted); padding-block: 0 .25rem; }
+.city-edits-index { padding-block: clamp(28px, 5vw, 60px) clamp(55px, 7vw, 96px); }
+.city-card-grid, .city-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 29px); }
+
+[data-city="dubai"] { --portrait-position: 64% 44%; }
+[data-city="london"] { --portrait-position: 51% 44%; }
+[data-city="new-york"] { --portrait-position: 58% 44%; }
+.city-card { display: grid; min-width: 0; }
+.city-card-link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--pearl);
+  box-shadow: 0 9px 30px color-mix(in srgb, var(--wine-deep) 10%, transparent);
+}
+.city-card-media { aspect-ratio: 4 / 5; background: var(--wine-deep); }
+.city-card-media img { object-position: var(--portrait-position); }
+.city-card-copy {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .56rem;
+  padding: clamp(15px, 2.2vw, 28px);
+  border-block-start: 2px solid var(--champagne);
+}
+.city-card-copy h2, .city-card-copy h3 { font-size: clamp(1.95rem, 3.15vw, 3.5rem); letter-spacing: -.035em; }
+.city-card-copy .eyebrow { min-height: 36px; display: flex; align-items: center; padding-inline-end: 45px; font-size: .67rem; color: var(--gold); }
+.city-card-copy p:not(.eyebrow) { color: var(--muted); font-size: .84rem; }
+.city-card-arrow {
+  position: absolute;
+  inset-inline-end: clamp(12px, 1.6vw, 24px);
+  inset-block-start: clamp(15px, 2.2vw, 28px);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--wine);
+}
+.city-card-link:is(:hover, :focus-visible) .city-card-arrow { background: var(--wine); color: var(--light-ink); border-color: var(--wine); }
+
+.city-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-block: .15rem .95rem; }
+.city-nav a { display: inline-flex; min-height: 44px; align-items: center; border-bottom: 2px solid transparent; color: var(--muted); font-size: .87rem; }
+.city-nav a:is(:hover, [aria-current="page"]) { color: var(--ink); border-color: var(--gold); }
+.city-feature { background: var(--wine-deep); color: var(--light-ink); }
+.city-feature-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(24px, 5vw, 78px); padding-block: clamp(28px, 4vw, 68px); }
+.city-feature-copy { padding-block: clamp(10px, 2vw, 28px); }
+.city-feature-copy h1 { margin-block: .35rem .9rem; font-size: clamp(3.3rem, 6.1vw, 7rem); letter-spacing: -.045em; }
+.city-feature-copy .depth-lettering { text-shadow: 0 6px 23px #0f090d8a; }
+.city-feature-copy .eyebrow { color: var(--champagne); }
+.city-feature-copy p:not(.eyebrow) { max-width: 42ch; color: var(--light-muted); margin-bottom: 1.5rem; }
+.city-feature .city-feature-image { height: auto; aspect-ratio: 3 / 2; border: 1px solid color-mix(in srgb, var(--champagne) 42%, transparent); }
+.city-feature-image img { object-position: var(--portrait-position); }
+
+.city-selection { padding-block: clamp(30px, 5vw, 78px) clamp(48px, 6vw, 92px); }
+.city-selection-head { margin-bottom: 23px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.city-selection-head h2 { font-size: clamp(2.6rem, 4.5vw, 4.6rem); letter-spacing: -.035em; }
+.city-market .button { letter-spacing: .045em; }
+.city-market .button[aria-disabled="true"] { color: var(--gold); border-color: var(--control-line); background: var(--pearl); cursor: default; }
+.city-all-edits { display: inline-flex; min-height: 44px; align-items: center; margin-top: 1.6rem; }
+
+@media (max-width: 760px) {
+  .city-feature-grid { grid-template-columns: minmax(0, 1fr); }
+  .city-card-grid { gap: 12px; }
+}
+@media (max-width: 620px) {
+  .city-card-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .city-card-copy { padding: 17px; }
+  .city-card-media { aspect-ratio: 4 / 3; }
+  .city-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
