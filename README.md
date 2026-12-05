@@ -34,7 +34,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the Local URL Vite prints, normally `http://127.0.0.1:5173/`. On macOS and Linux, use `npm` in place of `npm.cmd`. Use `npm run build` to type-check and build to `dist/`, or `npm run preview` to preview that build. Any static host serving the build needs a fallback to `index.html` for direct visits to routes.
+Open the Local URL Vite prints, normally `http://127.0.0.1:5173/`. On macOS and Linux, use `npm` in place of `npm.cmd`. Use `npm run build` to type-check and build to `dist/`, or `npm run preview` to preview that build. The repository includes `vercel.json` and `public/_redirects` so direct visits to `/admin`, `/admin/orders` and other admin screens resolve through the React application on Vercel, Netlify and Cloudflare-style static hosts. If your host uses a custom rewrite file, send `/admin` and `/admin/*` to `/index.html` with status 200; otherwise the browser may show a server 404 before React can load the admin panel.
 
 ## Client demonstration
 
